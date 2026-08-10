@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+:root {
+  --bg:     #000000;
+  --bg-1:   #0a0a0a;
+  --bg-2:   #111111;
+  --card:   #141414;
+  --border: rgba(255,255,255,0.08);
+  --head:   #ffffff;
+  --body:   #888888;
+  --muted:  #444444;
+  --blue:   #0071e3;
+  --blue-2: #2997ff;
+  --amber:  #c9a84c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 17px;
+}
+
+/* ── Font size overrides ────────────────────────────────────────────────── */
+
+/* Body / paragraph */
+p, li { font-size: 1rem; }
+
+/* Nav links */
+nav a, header a { font-size: 15px; }
+
+/* Section labels — uppercase small caps, keep modest */
+.text-xs { font-size: 12px !important; }
+
+/* Skill tags, chips, small UI text */
+.text-xs.px-3,
+.text-xs.px-4,
+span.text-xs { font-size: 13px !important; }
+
+/* Muted metadata (dates, industry) */
+.text-sm { font-size: 15px; }
+
+/* Button text */
+button, a.rounded-full { font-size: 15px; }
+
+/* Carousel caption */
+.carousel-caption { font-size: 14px; }
+
+/* Agent card inputs and labels */
+input, select, textarea { font-size: 15px !important; }
+
+/* Reveal animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.96);
+  transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal-scale.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-32px);
+  transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Stagger delays */
+.d1 { transition-delay: 0.05s; }
+.d2 { transition-delay: 0.15s; }
+.d3 { transition-delay: 0.25s; }
+.d4 { transition-delay: 0.38s; }
+.d5 { transition-delay: 0.52s; }
+
+/* Hero text animation */
+@keyframes heroFade {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hero-fade { animation: heroFade 1s cubic-bezier(0.16,1,0.3,1) forwards; }
+.hd1 { animation-delay: 0.1s; opacity: 0; }
+.hd2 { animation-delay: 0.25s; opacity: 0; }
+.hd3 { animation-delay: 0.4s; opacity: 0; }
+.hd4 { animation-delay: 0.58s; opacity: 0; }
+.hd5 { animation-delay: 0.75s; opacity: 0; }
+
+/* Marquee */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 57s linear infinite;
+}
+.marquee-track:hover { animation-play-state: paused; }
+
+/* Tools & Systems chips */
+.tool-chip {
+  transition: all 0.2s ease;
+}
+.tool-chip:hover {
+  border-color: #c9a84c !important;
+  background: #141414 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(201,168,76,0.08);
+}
+.tool-chip:hover .tool-chip-text {
+  color: #f0ede8 !important;
+}
+
+/* Experience expand triggers */
+.expand-trigger:hover {
+  border-color: #444 !important;
+}
+
+/* Where I Create Value cards */
+.value-card {
+  border-radius: 16px;
+  border: 1px solid #1e1e1e;
+  border-top: 2px solid #c9a84c;
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+.value-card:hover {
+  background: #f0ede8 !important;
+  border-color: #f0ede8 !important;
+  border-top-color: #0a0a0a !important;
+  transform: translateY(-4px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+.value-card:hover .value-card-title {
+  color: #0a0a0a !important;
+}
+.value-card:hover .value-card-body {
+  color: #444 !important;
+}
+
+/* Pulse */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+.pulse-dot { animation: pulse-dot 2s ease-in-out infinite; }
+
+@media (max-width: 768px) {
+  .hero-cta-row { display: none; }
+}
+
+/* Framer Motion performance */
+[data-framer-motion] { will-change: transform; }
