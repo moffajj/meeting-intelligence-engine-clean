@@ -1,5 +1,7 @@
 # Meeting Intelligence Engine
 
+Live: https://meeting-intelligence-engine-clean.vercel.app
+
 Standalone Next.js app. Enter a company name, describe your context, pick stakeholders, and get back a complete pre-call brief: sentiment, ranked next steps, stakeholder LinkedIn links, and a follow-up email draft. Optionally syncs a contact to HubSpot CRM.
 
 Powered by Claude (claude-sonnet-4-5), Upstash Redis (rate limiting), and optionally HubSpot.
